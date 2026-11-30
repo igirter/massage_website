@@ -1,16 +1,33 @@
-# React + Vite
+# Сайт массажиста
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Адаптивный сайт на React и Vite. Посетитель может посмотреть услуги, цены, опыт работы и контакты специалиста. В мобильной версии меню сворачивается, а карточки опыта можно перелистывать жестом.
 
-Currently, two official plugins are available:
+[Открыть демо](https://massage-website-omega.vercel.app/) · [Мобильная версия](site-check-results/mobile-390.png) · [Десктопная версия](site-check-results/desktop-1440.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Запуск
 
-## React Compiler
+Понадобится Node.js 24 и npm. В корне репозитория выполните команды ниже и откройте URL из вывода Vite.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+npm ci
+npm run dev
+```
 
-## Expanding the ESLint configuration
+`npm run build` собирает сайт в `dist/`. `npm run preview` открывает сборку локально. Сайт работает в браузере и использует демонстрационные контактные данные. Онлайн-запись в этом проекте отсутствует.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Исходный код и проверки
+
+| Путь | Назначение |
+| --- | --- |
+| [src/App.jsx](src/App.jsx) | Структура страницы |
+| [src/components](src/components) | Компоненты, навигация и стили разделов |
+| [tests/site-check.cjs](tests/site-check.cjs) | Скриншоты, HTTP-статус, ошибки браузера и горизонтальное переполнение |
+
+```sh
+npm run lint
+npm run build
+npx playwright install chromium
+node tests/site-check.cjs
+```
+
+Скрипт проверяет опубликованное демо на ширинах 375, 390, 768 и 1440 пикселей. Результаты записываются в [JSON-отчёт](site-check-results/report.json), скриншоты появляются рядом с ним.
